@@ -2955,6 +2955,32 @@ html body, #appViewport {background:#001b13!important;color:#f8e4a4!important}
 #appShell .wrap::after{display:block!important;content:''!important;position:static!important;width:109%!important;height:clamp(65px,17vw,115px)!important;margin:0 -4.5%!important;background:url('/nz-footer.jpg') center/cover no-repeat!important;transform:none!important;border:0!important;flex:none!important}
 .side-menu{background:linear-gradient(#003326,#001b13)!important;color:#ffe19a!important}.menu-links a{background:#063b29!important;border-color:#b68b37!important;color:#ffe19a!important}
 </style>
+
+<style>
+#appViewport{height:auto!important;min-height:100dvh!important;overflow:visible!important;display:block!important}
+#appShell.app-shell{position:relative!important;container-type:inline-size;display:block!important;width:100%!important;max-width:650px!important;min-height:0!important;height:auto!important;aspect-ratio:865/1488!important;margin:0 auto!important;padding:0!important;background:#001b13 url('/reference-ui.jpg') center/100% 100% no-repeat!important;overflow:hidden!important;transform:none!important}
+#appShell .top,#appShell .wrap,#appShell .hero-card,#appShell .result-stage,#appShell .result-orbit,#appShell .market,#appShell .market-box,#appShell .bottom-actions{display:contents!important;background:none!important;border:0!important;box-shadow:none!important;position:static!important;transform:none!important}
+#appShell .wrap::after,#appShell .hero-card::before,#appShell .hero-card::after,#appShell .result-orbit::before,#appShell .result-orbit::after,#appShell .update-label,#appShell .brand,#appShell .market-head,#appShell .trend,#appShell .status-detail,#appShell .latest-label{display:none!important}
+#appShell .menu-button,#appShell .status,#appShell .history-button{position:absolute!important;display:block!important;opacity:0!important;z-index:5!important;margin:0!important;min-height:0!important;transform:none!important}
+#appShell .menu-button{left:3.4%!important;top:2.5%!important;width:9%!important;height:5%!important}
+#appShell .status{left:87.5%!important;top:2.5%!important;width:9%!important;height:5%!important}
+#appShell #bigResult,#appShell #liveSet,#appShell #liveValue,#appShell #updatedAt{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;transform:none!important;line-height:1!important;white-space:nowrap!important;min-height:0!important;border:0!important;box-shadow:none!important;letter-spacing:0!important}
+#appShell #bigResult{left:34%!important;top:20.5%!important;width:32%!important;height:10.7%!important;font:italic 900 21cqw Georgia,serif!important;background:linear-gradient(#fffbd2 10%,#ffe28b 43%,#b97516 67%,#fff1a0 92%)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 2px 0 #9b651d) drop-shadow(0 3px 3px #000)!important}
+#appShell #liveSet,#appShell #liveValue{top:32.15%!important;width:14%!important;height:4.2%!important;font:900 3.3cqw Arial,sans-serif!important;color:#171006!important;-webkit-text-fill-color:#171006!important;background:none!important;filter:none!important}
+#appShell #liveSet{left:30%!important} #appShell #liveValue{left:71%!important}
+#appShell #updatedAt{left:30.8%!important;top:40.6%!important;width:47%!important;height:4%!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:500 2.9cqw Arial,sans-serif!important;filter:none!important}
+#appShell #updatedAt::before{content:'UPDATED : '!important;color:#fff!important;position:static!important;margin-right:.5cqw!important;background:none!important}
+#appShell #roundGrid{position:absolute!important;left:4.2%!important;top:46.9%!important;width:91.6%!important;height:31.7%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:4.5% 2.2%!important;margin:0!important;padding:0!important}
+#appShell #roundGrid .round-card{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;padding:0!important;margin:0!important;overflow:visible!important;transform:none!important}
+#appShell #roundGrid .round-card::before,#appShell #roundGrid .round-card::after,#appShell .published-check{display:none!important}
+#appShell #roundGrid .round-card.just-published{filter:drop-shadow(0 0 6px #ffce48)!important;outline:2px solid #ffe48b!important;outline-offset:-3px!important;border-radius:12px!important}
+#appShell #roundGrid .round-card.just-published::after{display:block!important;content:'♛'!important;position:absolute!important;top:-9%!important;left:40%!important;color:#ffe18a!important;font-size:5cqw!important;z-index:4!important}
+#appShell #roundGrid .round-time,#appShell #roundGrid .round-number{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;left:10%!important;width:80%!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;line-height:1!important;white-space:nowrap!important;filter:none!important}
+#appShell #roundGrid .round-time{top:10%!important;height:23%!important;color:#100e06!important;-webkit-text-fill-color:#100e06!important;font:900 3.35cqw Arial,sans-serif!important}
+#appShell #roundGrid .round-number{top:40%!important;height:43%!important;font:italic 900 8.8cqw Georgia,serif!important;color:#ffda72!important;-webkit-text-fill-color:#ffda72!important;text-shadow:0 2px 2px #000!important}
+#appShell #roundGrid .round-number.waiting{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#appShell .history-button{left:9.5%!important;top:81.3%!important;width:81%!important;height:8%!important}
+</style>
 </head>
 <body oncopy="return false" oncut="return false" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
 <div id="appViewport" class="app-viewport">
@@ -3357,7 +3383,7 @@ function renderRoundGrid(rounds,revealPublishedAtMs){
     var justPublished=published&&revealMs>0&&Number(round.publishedAtMs||0)===revealMs;
     return '<article class="round-card tone-'+((index%6)+1)+(justPublished?' just-published':'')+'">'+
       (published?'<span class="published-check" aria-label="Published">✓</span>':'')+
-      '<div class="round-time"><span class="clock-icon" aria-hidden="true"></span><span>'+esc(round.time)+'</span></div>'+      '<div class="round-number '+(published?"":"waiting")+'">'+(published?esc(round.result):"--")+'</div></article>';
+      '<div class="round-time"><span class="clock-icon" aria-hidden="true"></span><span>'+esc(round.time)+'</span></div>'+      '<div class="round-number '+(published?"":"waiting")+'">'+(published?esc(round.result):"?")+'</div></article>';
   }).join("");
 }
 function clearFinalRoundRevealTimers(){
