@@ -1,0 +1,14 @@
+{
+  "name": "new-zealand-2d-v1",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.114.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.70"
+  }
+}

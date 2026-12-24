@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "new-zealand-2d-v1",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-18",
+  "keep_vars": true,
+  "minify": true,
+  "vars": {
+    "TURNSTILE_SITE_KEY": ""
+  },
+  "kv_namespaces": [
+    {
+      "binding": "DATA",
+      "id": "REPLACE_WITH_NEW_KV_NAMESPACE_ID"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROUND_ALARMS",
+        "class_name": "RoundAlarm"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-round-alarm",
+      "new_sqlite_classes": [
+        "RoundAlarm"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/app",
+      "/admin",
+      "/history",
+      "/api/*",
+      "/download",
+      "/download/"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
