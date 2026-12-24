@@ -2927,6 +2927,34 @@ html body, #appViewport {background:#001b13!important;color:#f8e4a4!important}
 #appShell .round-number {font-family:Georgia,serif!important;color:#ffdf83!important;-webkit-text-fill-color:#ffdf83!important;font-size:clamp(25px,5.8dvh,54px)!important;line-height:1!important;background:none!important;margin:0!important} #appShell .round-number.waiting {color:#fff!important;-webkit-text-fill-color:#fff!important}
 #appShell .bottom-actions {display:block!important;flex:0 0 auto!important;margin:0!important;padding:0!important} #appShell .history-button {display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;width:100%!important;background:linear-gradient(110deg,#00382a,#001b13)!important;color:#ffe19a!important;-webkit-text-fill-color:#ffe19a!important;border:3px double #e7c16d!important;border-radius:32px!important;font-family:Georgia,serif!important;font-size:clamp(17px,5vw,26px)!important;min-height:42px!important;box-shadow:none!important}
 </style>
+
+<style>
+#appShell.app-shell{height:auto!important;min-height:100dvh!important;background:radial-gradient(ellipse at 50% 15%,#07513b,#001c14 60%)!important;overflow:hidden!important}
+#appShell .top{height:clamp(115px,34vw,205px)!important;background-size:100% 100%!important;padding-bottom:25px!important}
+#appShell .brand{font-style:normal!important;font-weight:900!important;color:#f7d57c!important;text-shadow:0 2px 2px #000,0 0 9px #d6a84a55!important}
+#appShell .brand strong{font-style:normal!important}
+#appShell .wrap{gap:clamp(9px,2.5vw,16px)!important;padding:0 4.2% 0!important}
+#appShell .hero-card{position:relative!important;flex:none!important;min-height:0!important;height:auto!important;aspect-ratio:1.98!important;overflow:visible!important;border:5px double #e8bf68!important;border-radius:18% 18% 12% 12% / 23% 23% 18% 18%!important;background:radial-gradient(ellipse at 50% 100%,#086144,#00251a 70%)!important;box-shadow:0 0 8px #ffce6555,inset 0 0 22px #000!important;padding:12px 8% 10px!important;gap:2px!important}
+#appShell .update-label{position:relative!important;margin-top:-22px!important;z-index:3!important;border:2px solid #e8bf68!important;border-radius:12px!important;padding:5px 20px!important;background:#00251a!important;box-shadow:0 4px 10px #f5c75844!important}
+#appShell .result-orbit{position:relative!important;isolation:isolate!important}
+#appShell .result-orbit::before,#appShell .result-orbit::after{content:''!important;display:block!important;position:absolute!important;top:15%!important;bottom:8%!important;width:18%!important;height:auto!important;border:0!important;box-shadow:none!important;background:url('/nz-leaf.svg') center/contain no-repeat!important;z-index:-1!important;left:8%!important;right:auto!important;transform:scaleX(-1)!important}
+#appShell .result-orbit::after{left:auto!important;right:8%!important;transform:none!important}
+#appShell #bigResult{font-size:clamp(70px,23vw,155px)!important;font-weight:900!important;font-style:italic!important;background:linear-gradient(#fff9d4 5%,#f8d26b 40%,#b97519 55%,#ffe59a 85%)!important;background-clip:text!important;-webkit-background-clip:text!important;filter:drop-shadow(0 3px 0 #8b5315) drop-shadow(0 5px 3px #000)!important}
+#appShell .market-box{border:1px solid #f4d480!important;background:linear-gradient(112deg,#002b20 44%,#fff0a2 45%,#d49a35)!important;padding:6px!important}
+#appShell #updatedAt{border:2px solid #d9b45d!important;padding:7px 12px!important}
+#appShell #updatedAt::before{content:'✓  ';color:#39d768!important}
+#appShell #roundGrid{flex:none!important;grid-template-rows:repeat(2,auto)!important;gap:10px!important}
+#appShell #roundGrid .round-card{position:relative!important;isolation:isolate!important;aspect-ratio:1.12!important;height:auto!important;min-height:0!important;border:4px double #e8c36d!important;border-radius:0!important;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%)!important;padding:8px 6px!important;background:radial-gradient(ellipse at bottom,#0a4b35,#001e15 75%)!important}
+#appShell #roundGrid .round-card::before{display:block!important;content:''!important;position:absolute!important;left:0!important;bottom:0!important;top:auto!important;width:35%!important;height:55%!important;background:url('/nz-leaf.svg') center/contain no-repeat!important;opacity:.45!important;transform:scaleX(-1)!important;z-index:-1!important;border:0!important}
+#appShell #roundGrid .round-card.just-published{background:radial-gradient(ellipse,#176043,#00251a)!important;border-color:#fff3a0!important;box-shadow:inset 0 0 13px #eac75d!important}
+#appShell #roundGrid .round-card.just-published::after{display:block!important;content:'♛'!important;position:absolute!important;top:-5px!important;left:45%!important;color:#ffdf83!important;font-size:16px!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
+#appShell .round-time{background:linear-gradient(#fff1ad,#e0a43b)!important;color:#100e06!important;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)!important;font-weight:900!important}
+#appShell .round-number{width:90%!important;text-align:center!important;border:1px solid #236047!important;border-radius:15px!important;padding:5px 0!important;font-style:italic!important;font-size:clamp(28px,8vw,55px)!important}
+#appShell .history-button{position:relative!important;width:90%!important;margin:0 auto!important;border:5px double #e8bf68!important;min-height:50px!important;background:linear-gradient(120deg,#07533a,#001c13 83%,#d8a13d 84%,#ffdf83)!important}
+#appShell .history-button::after{content:'›'!important;position:absolute!important;right:5%!important;color:#171307!important;font-size:28px!important}
+#appShell .wrap::after{display:block!important;content:''!important;position:static!important;width:109%!important;height:clamp(65px,17vw,115px)!important;margin:0 -4.5%!important;background:url('/nz-footer.jpg') center/cover no-repeat!important;transform:none!important;border:0!important;flex:none!important}
+.side-menu{background:linear-gradient(#003326,#001b13)!important;color:#ffe19a!important}.menu-links a{background:#063b29!important;border-color:#b68b37!important;color:#ffe19a!important}
+</style>
 </head>
 <body oncopy="return false" oncut="return false" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
 <div id="appViewport" class="app-viewport">
