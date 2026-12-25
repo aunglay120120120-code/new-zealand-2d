@@ -2903,7 +2903,7 @@ function adminPage(siteKey) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0755bc">
+<meta name="theme-color" content="#001c13">
 <link rel="icon" href="/favicon.ico">
 <title>NEW ZEALAND 2D Admin</title>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
@@ -3063,6 +3063,28 @@ body.maha-triple-dim #liveValue {opacity:.10!important;transition:opacity 90ms l
 body:not(.maha-triple-dim) #bigResult,
 body:not(.maha-triple-dim) #liveSet,
 body:not(.maha-triple-dim) #liveValue {transition:opacity 90ms linear!important}
+
+/* NZ app palette — admin only */
+body.admin-unlocked,body:not(.admin-unlocked){background:#001c13;color:#fff5d8}
+body.admin-unlocked .admin-title,body:not(.admin-unlocked) .admin-title{background:linear-gradient(135deg,#00291e,#001c13);color:#ffe19a;border-bottom:1px solid #96723a}
+body.admin-unlocked .admin-title small,.jordan-intro p,.jordan-hint{color:#c7d9c7}
+.jordan-intro h2,.jordan-section>h2,body.admin-unlocked .jordan-extra .section-title,#loginPanel .login-heading{color:#ffe19a}
+body.admin-unlocked #message,body:not(.admin-unlocked) #message{background:#07372a;color:#ffe19a;border:1px solid #96723a}
+body.admin-unlocked .jordan-section .card,body.admin-unlocked #rounds .card,body.admin-unlocked .jordan-extra .card{background:#07372a;color:#fff5d8;border-color:#96723a}
+body.admin-unlocked .jordan-section label,body.admin-unlocked .jordan-extra label,body.admin-unlocked #rounds label,#loginPanel .login-label{color:#f4e8c7}
+body.admin-unlocked .jordan-section input:not([type=checkbox]),body.admin-unlocked .jordan-section select,body.admin-unlocked .jordan-extra input:not([type=checkbox]),body.admin-unlocked .jordan-extra select,#loginPanel #adminPassword{background:#fff9e8;color:#123426;border-color:#c4a25b}
+body.admin-unlocked #rounds input[id^="result"]{background:#f8e6ae;color:#164a32;border-color:#c4a25b}
+body.admin-unlocked .jordan-section input:focus,body.admin-unlocked .jordan-extra input:focus{outline-color:#e5c36c}
+body.admin-unlocked .jordan-section button,body.admin-unlocked .jordan-extra button,#loginPanel .login-submit,body.admin-unlocked #rounds button:not(.green):not(.red){background:linear-gradient(135deg,#ffe19a,#bd8b38);color:#172b1c}
+body.admin-unlocked .jordan-section button.green,body.admin-unlocked .jordan-extra button.green{background:#20764d;color:#fff}
+body.admin-unlocked .jordan-section button.red,body.admin-unlocked .jordan-extra button.red{background:#a82d38;color:#fff}
+body.admin-unlocked .jordan-section .big{color:#ffe19a}
+.jordan-links a,body.admin-unlocked .admin-bottom-links a,body.admin-unlocked .jordan-extra summary,body.admin-unlocked .old-item{background:#103f30;color:#ffe19a;border-color:#96723a}
+body.admin-unlocked .jordan-extra,body.admin-unlocked .jordan-extra[open] summary{border-color:#96723a}
+body.admin-unlocked .old-time,#loginPanel .admin-login-note{color:#c7d9c7}
+#loginPanel .toggle-password{color:#735522}
+body.admin-unlocked .live-control:not([open])>.card{display:none!important}
+body.admin-unlocked .live-control[open]>.card{display:block!important}
 </style>
 </head>
 <body>
@@ -3082,16 +3104,7 @@ body:not(.maha-triple-dim) #liveValue {transition:opacity 90ms linear!important}
 
 <div class="jordan-dashboard admin-protected">
   <section class="jordan-intro"><h2>ADMIN PANEL</h2><p>NEW ZEALAND 2D · Result Control</p><div class="jordan-links"><a href="/app" target="_blank" rel="noopener noreferrer">USER APP</a><a href="/history" target="_blank" rel="noopener noreferrer">RESULT HISTORY</a></div></section>
-  <section class="jordan-section"><h2>LIVE CONTROL</h2><section class="card advanced-admin admin-protected">
-  <div class="head"><b>Live SET / VALUE</b><span id="liveBadge">Active</span></div>
-  <div id="liveResult" class="big">--</div>
-  <div class="grid">
-    <div><label>Base SET</label><input id="baseSet" inputmode="decimal"></div>
-    <div><label>Base VALUE</label><input id="baseValue" inputmode="decimal"></div>
-  </div>
-  <button type="button" data-admin-action onclick="saveBaseValues()">Save Base Values</button>
-  <button type="button" id="toggleButton" data-admin-action class="red" onclick="toggleLive()">Pause Live Data</button>
-</section></section>
+
   <section class="jordan-section"><h2>RESULT SCHEDULE</h2><p class="jordan-hint">Result Date, Round Time, SET နှင့် VALUE ကိုရွေးပြီး သိမ်းဆည်းနိုင်ပါတယ်။</p><div id="rounds" class="admin-protected"></div></section>
   <section class="jordan-section"><h2>HISTORY / DATE RESULTS</h2><section class="card admin-protected">
   <h2 class="section-title">Add Old History</h2>
@@ -3142,6 +3155,16 @@ body:not(.maha-triple-dim) #liveValue {transition:opacity 90ms linear!important}
   <button type="button" data-admin-action onclick="checkErrors()" style="background:#fff7e8;color:#b55b00">Check Error</button>
   <button type="button" onclick="forgetAdminPassword()">Logout</button>
 </div>
+  <details class="jordan-extra live-control admin-protected"><summary>LIVE CONTROL — Show / Hide</summary><section class="card advanced-admin admin-protected">
+  <div class="head"><b>Live SET / VALUE</b><span id="liveBadge">Active</span></div>
+  <div id="liveResult" class="big">--</div>
+  <div class="grid">
+    <div><label>Base SET</label><input id="baseSet" inputmode="decimal"></div>
+    <div><label>Base VALUE</label><input id="baseValue" inputmode="decimal"></div>
+  </div>
+  <button type="button" data-admin-action onclick="saveBaseValues()">Save Base Values</button>
+  <button type="button" id="toggleButton" data-admin-action class="red" onclick="toggleLive()">Pause Live Data</button>
+</section></details>
 </main>
 <script>
 var TURNSTILE_SITE_KEY=__SITE_KEY__;
@@ -3358,7 +3381,7 @@ function renderRounds(){
     '<label>SET</label><input id="set'+selected+'" inputmode="decimal" oninput="calculateRound('+selected+')" value="'+esc(round.set)+'">'+
     '<label>VALUE</label><input id="value'+selected+'" inputmode="decimal" oninput="calculateRound('+selected+')" value="'+esc(round.value)+'">'+
     '<label>2D RESULT</label><input id="result'+selected+'" readonly value="'+result+'">'+
-    '<label style="display:flex;align-items:center;gap:8px"><input id="auto'+selected+'" type="checkbox" style="width:auto;min-height:auto;margin:0" '+(round.autoPublish?'checked':'')+'> Auto Publish</label>'+
+    '<label style="display:flex;align-items:center;gap:8px"><input id="auto'+selected+'" type="checkbox" style="width:auto;min-height:auto;margin:0" checked> Auto Publish</label>'+
     '<button type="button" data-admin-action class="green" onclick="saveRound('+selected+',false)">အချိန်သတ်မှတ် သိမ်းမည်</button>'+
     '<button type="button" data-admin-action onclick="publishRound('+selected+')">ယခု ထုတ်မည်</button>'+
     '<button type="button" data-admin-action class="red" onclick="resetRound('+selected+')">ပြန်ဖျက်မည်</button>'+
