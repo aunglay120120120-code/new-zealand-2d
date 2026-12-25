@@ -1912,8 +1912,16 @@ function appPage() {
 #roundGrid{position:absolute;left:4.2%;top:46.9%;width:91.6%;height:31.7%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4.5% 2.2%}.round-card{position:relative;min-width:0}.round-time,.round-number{position:absolute;display:flex;align-items:center;justify-content:center;left:10%;width:80%;line-height:1;white-space:nowrap}.round-time{top:10%;height:23%;font:bold 3.35cqw Arial;color:#100e06}.round-number{top:40%;height:43%;font:italic bold 8.8cqw Georgia,serif;color:#ffdc75;text-shadow:0 2px 2px #000}.round-number.waiting{color:#fff}.round-card.just-published{filter:drop-shadow(0 0 5px #ffd36a);outline:2px solid #ffe18a;outline-offset:-3px;border-radius:12px}.round-card.just-published:after{content:'♛';position:absolute;top:-9%;left:42%;font-size:5cqw;color:#ffe18a}
 .menu-overlay,.telegram-modal{position:fixed;inset:0;background:#0009;z-index:20}.side-menu{width:min(82%,420px);height:100%;padding:24px;background:#00291e;color:#ffe19a}.menu-close{float:right;background:none;color:#ffe19a;border:1px solid #d6ad54;border-radius:50%;font-size:28px;width:44px;height:44px}.menu-title{clear:both;padding:30px 0;font-size:24px;font-weight:bold}.menu-links a{display:block;padding:18px;margin:12px 0;border:1px solid #b68b37;border-radius:12px;color:#ffe19a;text-decoration:none}.telegram-modal{display:flex;align-items:center;justify-content:center;padding:18px}.telegram-dialog{max-width:440px;background:#003326;border:1px solid #b68b37;border-radius:16px;padding:20px;max-height:90vh;overflow:auto}.telegram-title{color:#ffe19a}.telegram-actions a,.telegram-actions button{display:block;width:100%;padding:12px;margin-top:10px;background:#e4bb64;color:#10271b;border:0;border-radius:8px;text-align:center;text-decoration:none}
 
-@keyframes nzTripleBlink{0%,100%{opacity:1}50%{opacity:.12}}
-#bigResult.maha-jordan-slow-blink,#liveSet.maha-jordan-slow-blink,#liveValue.maha-jordan-slow-blink{animation:nzTripleBlink 3.5s ease-in-out 3!important}
+@keyframes mahaJordanNormalBlink {
+  0%,23.428571%,100% {opacity:1;transform:scale(1)}
+  10.542857%,12.885714% {opacity:0;transform:scale(.96)}
+}
+#bigResult.maha-jordan-slow-blink,
+#liveSet.maha-jordan-slow-blink,
+#liveValue.maha-jordan-slow-blink {
+  animation:mahaJordanNormalBlink 3500ms ease-in-out 3!important;
+  transition:none!important;
+}
 </style>
 </head>
 <body oncopy="return false" oncut="return false" oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
