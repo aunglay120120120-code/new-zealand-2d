@@ -1,0 +1,96 @@
+name: Build New Zealand 2D APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Prepare Android project
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          mkdir -p android-build/app/src/main/java/com/newzealand2d/app android-build/app/src/main/res/drawable-nodpi
+          cp apk-icon.png android-build/app/src/main/res/drawable-nodpi/app_icon.png
+          cd android-build
+          cat > settings.gradle <<'GRADLE'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = 'NewZealand2D'
+          include ':app'
+          GRADLE
+          cat > app/build.gradle <<'GRADLE'
+          plugins { id 'com.android.application' version '8.6.1' }
+          android {
+            namespace 'com.newzealand2d.app'
+            compileSdk 35
+            defaultConfig {
+              applicationId 'com.newzealand2d.app'
+              minSdk 23
+              targetSdk 34
+              versionCode 1
+              versionName '1.0.0'
+            }
+          }
+          GRADLE
+          cat > app/src/main/AndroidManifest.xml <<'XML'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:label="NEW ZEALAND 2D" android:icon="@drawable/app_icon" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false" android:allowBackup="false">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          XML
+          cat > app/src/main/java/com/newzealand2d/app/MainActivity.java <<'JAVA'
+          package com.newzealand2d.app;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.webkit.WebResourceRequest;
+          import android.content.Intent;
+          import android.net.Uri;
+          public class MainActivity extends Activity {
+            private WebView web;
+            @Override public void onCreate(Bundle state) {
+              super.onCreate(state);
+              web = new WebView(this);
+              web.getSettings().setJavaScriptEnabled(true);
+              web.getSettings().setDomStorageEnabled(true);
+              web.getSettings().setAllowFileAccess(false);
+              web.getSettings().setAllowContentAccess(false);
+              web.setWebViewClient(new WebViewClient() {
+                @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                  Uri uri = request.getUrl();
+                  if ("https".equals(uri.getScheme()) && "newzealand2d.com".equalsIgnoreCase(uri.getHost())) return false;
+                  if ("https".equals(uri.getScheme()) || "http".equals(uri.getScheme())) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (Exception ignored) {}
+                  }
+                  return true;
+                }
+              });
+              setContentView(web);
+              web.loadUrl("https://newzealand2d.com/");
+            }
+            @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+          }
+          JAVA
+      - name: Build test APK
+        run: |
+          cd android-build
+          gradle --no-daemon :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../NewZealand2D.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NewZealand2D-APK
+          path: NewZealand2D.apk
