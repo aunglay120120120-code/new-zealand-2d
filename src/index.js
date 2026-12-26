@@ -2777,13 +2777,7 @@ function resultForRound(items,roundNumber){
     return Number(record.round)===roundNumber;
   });
 
-  var legacyEmpty=
-    item&&
-    String(item.result||"")==="00"&&
-    Number(item.set||0)===0&&
-    Number(item.value||0)===0;
-
-  return item&&!legacyEmpty&&/^\d{2}$/.test(String(item.result||""))
+  return item&&/^\d{2}$/.test(String(item.result??""))
     ?String(item.result)
     :"--";
 }
