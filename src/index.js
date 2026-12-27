@@ -3924,7 +3924,7 @@ async function handleRequest(request, env) {
     // APK download redirect: does not change app, admin, or API behavior.
     if ((request.method === "GET" || request.method === "HEAD") &&
         (url.pathname === "/download" || url.pathname === "/download/")) {
-      return new Response("APK not available yet", {status: 404});
+      return new Response(null, { status: 302, headers: { Location: "https://github.com/aunglay120120120-code/new-zealand-2d/releases/latest/download/NewZealand2D.apk", "Cache-Control": "no-store" } });
     }
 
     if (request.method === "GET" && url.pathname === "/admin") {
