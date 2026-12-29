@@ -1,46 +1,25 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "new-zealand-2d-v1",
+  "name": "night-owl-2d",
   "main": "src/index.js",
-  "compatibility_date": "2026-07-18",
-  "keep_vars": true,
+  "compatibility_date": "2026-08-01",
   "minify": true,
-  "vars": {
-    "TURNSTILE_SITE_KEY": ""
-  },
-  "kv_namespaces": [
-    {
-      "binding": "DATA",
-      "id": "1ffa16752e9040dea6366f151bd5ef60"
-    }
-  ],
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "ROUND_ALARMS",
-        "class_name": "RoundAlarm"
-      }
-    ]
-  },
-  "migrations": [
-    {
-      "tag": "v1-round-alarm",
-      "new_sqlite_classes": [
-        "RoundAlarm"
-      ]
-    }
-  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/",
-      "/app",
-      "/admin",
-      "/history",
-      "/api/*",
-      "/download",
-      "/download/"
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "night-owl-2d-db",
+      "database_id": "81f35407-dd1a-4e03-8f42-69b857cc4e7d"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
     ]
   },
   "observability": {
