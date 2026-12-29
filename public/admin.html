@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Owl 2D Admin</title>
+<link rel="stylesheet" href="/app.css?v=8.6">
+<style>
+/* V17 admin-only Night Owl theme */
+body.admin8-page{color-scheme:dark;background:radial-gradient(ellipse at 50% 0%,#291019 0%,#100b10 42%,#08080b 85%) fixed;color:#fff4e5}
+.admin8-page .admin8{box-sizing:border-box;width:min(96%,760px);padding:24px 16px 48px}
+.admin8-page .admin8 h1{text-align:center;font-size:clamp(25px,6vw,42px);font-weight:800;color:#ffdb63;text-shadow:0 2px 12px #a82b24;margin-bottom:20px}
+.admin8-page .admin8 h2,.admin8-page .admin8 label,.admin8-page .admin-round b{color:#ffdc73}
+.admin8-page .password-login-screen{min-height:65vh}
+.admin8-page .password-login-card,.admin8-page .today-result-panel,.admin8-page .admin-round,.admin8-page .admin-tool-card,.admin8-page .gift-admin-panel,.admin8-page .gift-week-inputs>div,.admin8-page .admin-log-panel{background:linear-gradient(150deg,rgba(44,9,16,.97),rgba(12,8,12,.98));border:1px solid #e84b50;box-shadow:0 0 12px #a718284d,inset 0 0 8px #a7182826}
+.admin8-page .admin-logo{display:block;width:76px;height:76px;object-fit:contain;margin:0 auto 14px;border-radius:50%;border:1px solid #f45c5c;box-shadow:0 0 15px #d92338}
+.admin8-page .password-login-card h2{font-size:clamp(23px,6vw,34px)}
+.admin8-page .admin8 input:not([type=checkbox]),.admin8-page .admin8 select,.admin8-page .admin8 textarea,.admin8-page .admin8 #loginBox input,.admin8-page .admin8 .admin-date-label input{background:#120b10;color:#fff4e5;border:1px solid #9d4549;box-sizing:border-box;max-width:100%}
+.admin8-page .admin8 input::placeholder,.admin8-page .admin8 textarea::placeholder{color:#c3a7a4;opacity:1}
+.admin8-page .admin8 input:focus,.admin8-page .admin8 select:focus,.admin8-page .admin8 textarea:focus{outline:2px solid #ffcf54;outline-offset:2px}
+.admin8-page .admin8 button,.admin8-page .app-return-link,.admin8-page .file-button{background:linear-gradient(180deg,#a92b35,#460b17)!important;border:1px solid #f06a65;color:#ffe49a!important;box-shadow:0 0 8px #d62b3c40}
+.admin8-page .admin8 .schedule-btn,.admin8-page .admin8 .gift-admin-tab.active{background:linear-gradient(180deg,#ffe08a,#bc811d)!important;color:#241007!important;border-color:#ffe08a}
+.admin8-page .admin8 .undo-btn{background:#260c12!important;border-color:#f06a65}
+.admin8-page .admin8 button:focus-visible,.admin8-page .app-return-link:focus-visible{outline:2px solid #ffdc73;outline-offset:3px}
+.admin8-page .admin8 button:disabled{opacity:.55;cursor:not-allowed}
+.admin8-page .admin8 #today2D,.admin8-page .admin-countdown{color:#ffdb63}
+.admin8-page .admin8 input[type=checkbox]{accent-color:#e7ad36}
+.admin8-page .admin-log-row{border-bottom-color:#773039}
+.admin8-page .admin8 [hidden]{display:none!important}
+@media(max-width:520px){.admin8-page .admin8{padding:20px 12px 40px}.admin8-page .password-login-card{padding:24px 18px}.admin8-page .admin-round{padding:10px;gap:6px}.admin8-page .admin8 button{font-size:16px;padding:12px 10px}}
+
+.admin8-page .today-result-panel,.admin8-page .admin-tool-card,.admin8-page .gift-admin-panel,.admin8-page .admin-log-panel{box-sizing:border-box;padding:18px;border-radius:18px;background:linear-gradient(145deg,#211018,#100c11);box-shadow:0 4px 16px #0006;border-color:#87313b}
+.admin8-page .admin-round{border-radius:14px;background:#190e14}
+.admin8-page .today-help{line-height:1.65;color:#e0cbd0}
+.admin8-page .admin8 h1{text-shadow:none}
+.admin8-page .admin8 h2{line-height:1.35}
+@media(max-width:520px){.admin8-page .today-result-panel,.admin8-page .admin-tool-card,.admin8-page .gift-admin-panel,.admin8-page .admin-log-panel{padding:14px}}
+
+.admin-round-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.round-update-status{font-size:12px;font-weight:800;line-height:1.3;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.round-update-status.updated{color:#a8ffc5;background:#103c27;border:1px solid #28a85d}
+.round-update-status.scheduled{color:#ffe3a0;background:#46320e;border:1px solid #b88a2e}
+.round-update-status.pending{color:#c8c8c8;background:#25252a;border:1px solid #555}
+</style>
+</head>
+<body class="admin8-page">
+<main class="admin8">
+  <h1>Night Owl <span>2D</span> Admin</h1>
+
+  <section id="loginBox" class="password-login-screen">
+      <div class="password-login-card">
+        <img class="admin-logo" src="/owl.png" alt="Night Owl">
+        <h2>ညဇီးကွက် 2D Login</h2>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+        </label>
+        <button id="loginBtn" type="button">Login</button>
+        <p id="loginMsg"></p>
+      </div>
+    </section>
+
+  <section id="editor" hidden>
+    <a href="/" class="app-return-link">↗ ညဇီးကွက် 2D App သို့ သွားရန်</a>
+    <section class="today-result-panel">
+      <h2>Today Round Result</h2>
+      <p class="today-help">SET / VALUE ထည့်ပါ။ 2D ကို အလိုအလျောက်တွက်ပေးပါမယ်။</p>
+      <label>Round
+        <select id="todayRound">
+          <option>05:00 PM</option><option>06:00 PM</option><option>07:00 PM</option><option>08:00 PM</option>
+          <option>09:00 PM</option><option>10:00 PM</option><option>11:00 PM</option><option>12:00 AM</option>
+        </select>
+      </label>
+      <div class="today-fields">
+        <label>SET<input id="todaySet" inputmode="decimal" placeholder="1367.42"></label>
+        <label>VALUE<input id="todayValue" inputmode="decimal" placeholder="56789.81"></label>
+        <label>2D<input id="today2D" readonly placeholder="--"></label>
+      </div>
+      <label class="auto-publish-row"><input id="autoPublish" type="checkbox" checked> Auto Publish</label>
+      <div class="publish-controls">
+        <button id="saveSchedule" type="button" class="schedule-btn">Save Schedule</button>
+        <button id="publishToday" type="button" class="publish-btn">Publish Now</button>
+        <button id="undoPublish" type="button" class="undo-btn">Undo Publish</button>
+      </div>
+      <p id="todayMsg"></p>
+    </section>
+
+    <h2 class="history-admin-title">History / Date Results</h2>
+    <div class="admin-date-row">
+      <label class="admin-date-label">Result Date
+        <input id="resultDate" type="date">
+      </label>
+      <button id="loadDate">Load Date</button>
+    </div>
+
+    <div id="adminRounds" class="admin-rounds"></div>
+
+    <button id="saveAll" class="save-all">Save 8 Rounds</button>
+    <p id="saveMsg"></p>
+
+
+    <section class="admin-tools-grid">
+      <div class="admin-tool-card">
+        <h2>🟢 System Status</h2>
+        <div id="systemStatus" class="status-line">Checking...</div>
+        <div id="systemStatusDetail" class="status-detail">Database / server status</div>
+        <button id="refreshStatus" type="button">Refresh Status</button>
+      </div>
+
+      <div class="admin-tool-card">
+        <h2>🌙 Live Market Control</h2>
+        <div id="marketControlStatus" class="status-detail">Automatic schedule: 03:30 PM</div>
+        <button id="marketControlBtn" type="button">Open Live Now</button>
+        <div id="marketControlMsg" class="status-detail">03:30 PM တွင် အလိုအလျောက် ပြန်ဖွင့်မည်။</div>
+      </div>
+
+      <div class="admin-tool-card">
+        <h2>📝 Edit Result Log</h2>
+        <div id="adminLogList" class="admin-log-list">Loading...</div>
+        <button id="refreshLogs" type="button">Refresh Log</button>
+      </div>
+
+      <div class="admin-tool-card">
+        <h2>💾 Backup / Restore</h2>
+        <p class="today-help">လက်ရှိ Result data ကို JSON backup အဖြစ်သိမ်းပြီး လိုအပ်ရင် ပြန်ယူနိုင်ပါတယ်။ Restore မလုပ်ခင် safety backup အလိုအလျောက်လုပ်ပါမယ်။</p>
+        <div class="backup-actions">
+          <button id="downloadBackup" type="button">Download Backup</button>
+          <label class="file-button">Restore JSON
+            <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <div id="backupMsg" class="status-detail"></div>
+      </div>
+
+      <div class="admin-tool-card">
+        <h2>🕐 Next Round Countdown</h2>
+        <div id="adminCountdown" class="admin-countdown">--:--:--</div>
+        <div id="adminNextRound" class="status-detail">Next round: --</div>
+      </div>
+    </section>
+
+    <section class="gift-admin-panel">
+      <h2>🎁 လက်ဆောင်ဂဏန်း</h2>
+      <p class="today-help">တစ်ရက်စာ / တစ်ပတ်စာကို သီးသန့်သိမ်းနိုင်ပါတယ်။ ဒီအပိုင်းက 2D History data ကို မပြောင်းပါ။</p>
+      <div class="gift-admin-tabs">
+        <button id="giftDailyTab" type="button" class="gift-admin-tab active">🎁 တစ်ရက်စာ</button>
+        <button id="giftWeeklyTab" type="button" class="gift-admin-tab">📅 တစ်ပတ်စာ</button>
+      </div>
+      <div id="giftDailyEditor">
+        <div class="gift-admin-fields">
+          <label>စတင်ရက်<input id="giftDateFrom" type="date"></label>
+          <label>အဆုံးရက်<input id="giftDateTo" type="date"></label>
+          <label>အဓိကဂဏန်း<input id="giftMainNumber" inputmode="numeric" maxlength="2" placeholder="7"></label>
+        </div>
+        <label>ဂဏန်းတွဲများ (တစ်ကြောင်းစီ)<textarea id="giftPairs" rows="3" placeholder="72.79&#10;76.71"></textarea></label>
+        <label>ခေါင်းစဉ်<input id="giftDailyTitle" placeholder="တစ်ရက်စာ လက်ဆောင်ဂဏန်း"></label>
+        <label>မှတ်ချက်<input id="giftDailyNote" placeholder=""></label>
+      </div>
+      <div id="giftWeeklyEditor" hidden>
+        <div class="gift-admin-fields"><label>အပတ်ရက်<input id="giftWeekDate" type="date"></label></div>
+        <label>ခေါင်းစဉ်<input id="giftWeeklyLabel" placeholder="နေ့တစ်ပတ်စာ လက်ဆောင်ဂဏန်း"></label>
+        <div class="gift-week-inputs">
+          <div><input id="giftW1n" maxlength="2" placeholder="2"><textarea id="giftW1p" rows="2" placeholder="21&#10;24.29"></textarea></div>
+          <div><input id="giftW2n" maxlength="2" placeholder="8"><textarea id="giftW2p" rows="2" placeholder="81&#10;84.89"></textarea></div>
+          <div><input id="giftW3n" maxlength="2" placeholder="3"><textarea id="giftW3p" rows="2" placeholder="31&#10;34.39"></textarea></div>
+          <div><input id="giftW4n" maxlength="2" placeholder="6"><textarea id="giftW4p" rows="2" placeholder="61&#10;64.69"></textarea></div>
+        </div>
+        <label>မှတ်ချက်<input id="giftWeeklyNote" placeholder=""></label>
+      </div>
+      <div class="gift-admin-actions"><button id="giftLoad" type="button">Load Gift</button><button id="giftSave" type="button" class="publish-btn">Save Gift</button></div>
+      <p id="giftMsg"></p>
+    </section>
+  </section>
+</main>
+<script src="/admin.js?v=7.1"></script>
+</body>
+</html>

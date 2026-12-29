@@ -1,14 +1,18 @@
 {
-  "id": "/app",
-  "name": "NEW ZEALAND 2D",
-  "short_name": "NZ 2D",
-  "description": "Kraken-based six-round results",
-  "start_url": "/app",
+  "id": "/",
+  "name": "ညဇီးကွက် 2D",
+  "short_name": "ညဇီးကွက် 2D",
+  "description": "ညဇီးကွက် 2D Live Results",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
-  "background_color": "#00251a",
-  "theme_color": "#00251a",
+  "background_color": "#020812",
+  "theme_color": "#020812",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -21,6 +25,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

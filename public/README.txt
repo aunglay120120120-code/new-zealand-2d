@@ -1,0 +1,1 @@
+Production UI uses the Night Owl Worker API (/api/state and /api/results/history). Live SET/VALUE market feed follows the same Coinbase BTC-USD ticker source used by Tartay 2D. Admin and published results remain stored in this project’s existing D1 database.

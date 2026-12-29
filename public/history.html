@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2D History</title>
+<link rel="stylesheet" href="app.css?v=20">
+<style>
+body.history-new{background:radial-gradient(circle at 50% 18%,#082354 0,#031633 42%,#001021 100%);min-height:100vh;color:#fff}
+.hwrap{max-width:980px;margin:auto;padding:26px 28px 48px}
+.htop{display:grid;grid-template-columns:92px 1fr 92px;align-items:center}
+.htitle{text-align:center;font-size:48px;font-weight:800}
+.hicon{width:76px;height:76px;border:2px solid #174c9c;border-radius:50%;background:#061a3a;color:#fff;font-size:42px}
+.hicon.cal{border-color:#11c8ff;box-shadow:0 0 18px #00aef0}
+.datebar{margin:34px 0 36px;padding:22px 34px;border-radius:28px;background:linear-gradient(135deg,#0756c8,#053b9d);font-size:42px;font-weight:800;display:flex;gap:22px;align-items:center}
+.datebar span:first-child{font-size:40px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.round{text-align:center}.rtime{font-size:28px;font-weight:800;line-height:1.15;min-height:66px;display:flex;align-items:center;justify-content:center;white-space:pre-line}
+.rbox{margin:12px auto 0;width:100%;aspect-ratio:2.5/1;border-radius:25px;border:2px solid #1689ff;background:linear-gradient(145deg,#1173df,#07327e);box-shadow:inset 0 0 20px rgba(22,204,255,.3),0 0 12px rgba(0,133,255,.25);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800}
+.history-section{margin-bottom:52px}.history-section .datebar{margin-bottom:36px}.hnote{margin-top:20px;border-radius:38px;background:rgba(7,49,105,.72);padding:20px;text-align:center;font-size:23px}
+@media(max-width:700px){.hwrap{padding:20px 16px 36px}.htop{grid-template-columns:64px 1fr 64px}.htitle{font-size:34px}.hicon{width:56px;height:56px;font-size:30px}.datebar{font-size:28px;padding:18px 22px;border-radius:20px}.hgrid{gap:12px 10px}.rtime{font-size:19px;min-height:48px}.rbox{width:100%;font-size:32px;border-radius:16px}.hnote{font-size:16px;margin-top:38px}}
+
+/* v6.31 History copy protection */
+.history-new, .history-new * {
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none !important;
+}
+body.history-new{background:#080c12}.datebar,.rbox{background:linear-gradient(#350707,#090909);border-color:#ff332b;box-shadow:0 0 8px #f22}.hicon,.hicon.cal{background:#170505;border-color:#ff332b;box-shadow:none}
+.round{border:2px solid #ff332b;border-radius:18px;background:radial-gradient(ellipse at center,#390b0b,#090909 75%);box-shadow:0 0 8px #f22;padding:8px}.rtime{min-height:0;background:#ffda48;color:#160c05;border-radius:20px;margin:auto;width:fit-content;padding:4px 16px;display:block}.rbox{border:0;box-shadow:none;background:none;margin:4px auto 0;aspect-ratio:2.8/1;color:white}
+
+/* V21: history-only four-column layout and owl artwork */
+body.history-new{background:#080607 url('history-owl.webp') center center / cover no-repeat fixed;}
+.hwrap{position:relative;background:rgba(8,6,7,.38);min-height:100vh;box-sizing:border-box;}
+.hgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;}
+.round{min-width:0;padding:6px 3px;background:rgba(20,5,5,.83);border-radius:12px;}
+.rtime{width:100%;box-sizing:border-box;padding:5px 1px;font-size:clamp(9px,2.65vw,19px);white-space:nowrap;line-height:1.2;}
+.rbox{font-size:clamp(23px,7vw,48px);aspect-ratio:1.65/1;}
+@media(max-width:700px){.hwrap{padding:20px 10px 36px}.hgrid{gap:10px 6px}.round{padding:5px 2px}.htitle{font-size:clamp(23px,7vw,34px)}}
+
+/* V22: history visual layout only */
+body.history-new{margin:0;background:#080b12 url('night.jpg') center center/cover no-repeat fixed;font-family:Arial,sans-serif;}
+.hwrap{width:100%;max-width:560px;margin:auto;min-height:100dvh;padding:clamp(48px,15vh,150px) 13% 40px;background:rgba(5,8,14,.48);box-sizing:border-box;}
+.htop{grid-template-columns: minmax(32px,1fr) auto minmax(32px,1fr);gap:8px;}.htitle{font-size:clamp(22px,7vw,42px);color:#ffe18a;white-space:nowrap}.hicon,.hicon.cal{width:clamp(34px,13vw,64px);height:clamp(34px,13vw,64px);font-size:clamp(22px,6vw,34px);justify-self:center;}
+.datebar{margin:22px 0 32px;padding:22px 12px;justify-content:center;gap:12px;border:1px solid #e8d6d6;border-radius:20px;font-size:clamp(20px,6vw,34px);box-shadow:0 0 9px #e54b4b;}.datebar span:first-child{font-size:1em;}
+.hgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;}.round{padding:8px 2px 6px;min-width:0;aspect-ratio: .69;border:2px solid #d9caca;border-radius:12px;background:linear-gradient(#10050755,#10050788),url('history-owl.webp') center/cover no-repeat;box-shadow:0 0 7px 2px #c64a4a;display:flex;flex-direction:column;justify-content:space-between;}.rtime{background:none;color:#ffe18a;font-size:clamp(11px,3.2vw,20px);padding:0;white-space:normal;line-height:1.15;}.rbox{font-size:clamp(23px,6vw,36px);margin:0;aspect-ratio:auto;flex:1;}.hnote{background:rgba(30,8,12,.8);border:1px solid #a74b50;font-size:clamp(12px,3.5vw,19px);padding:18px 8px;margin-top:38px;}.history-section{margin-bottom:38px;}
+</style>
+</head>
+<body class="history-new">
+<main class="hwrap">
+  <div class="htop">
+    <button class="hicon" onclick="location.href='index.html'">‹</button>
+    <div class="htitle">2D History</div>
+    <button class="hicon cal" id="calBtn">▣</button>
+  </div>
+  <input id="datePick" type="date" hidden>
+  <div id="historySections"></div>
+  <div class="hnote">🛡️ &nbsp; Live result history from server.</div>
+</main>
+<script src="history.js?v=21"></script>
+<script>
+/* v6.31 History copy protection */
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('selectstart', e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
+</script></body>
+</html>
